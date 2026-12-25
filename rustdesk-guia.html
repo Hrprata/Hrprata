@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Acesso remoto com RustDesk</title>
+<meta name="claude:search" content="Guia curto em português para aceder a um PC Windows a partir do iPhone com o RustDesk. Tem botões de download para o PC e para a App Store e uma lista de passos para marcar. Parece uma ficha de instalação com cartões grandes e tocáveis. Alternativa ao Chrome Remote Desktop.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0e1116);--ink:light-dark(#101418,#eef1f5);--mute:light-dark(#4a5260,#a7b0bd);--line:light-dark(#e3e6ea,#262c35);--blue:#0a5cff;--card:light-dark(#f4f6f9,#171c24)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Figtree,system-ui,sans-serif;overflow-x:clip}
+main{max-width:720px;margin:0 auto;padding:24px 16px 48px}
+h1{font-size:clamp(32px,7vw,46px);line-height:1.05;font-weight:800;margin:8px 0 8px}
+h2{font-size:20px;margin:32px 0 10px}
+p{margin:0 0 12px;color:var(--mute)}
+.hero{background:var(--blue);color:#fff;padding:28px 16px}
+.hero div{max-width:720px;margin:0 auto}
+.hero p{color:#dfe8ff}
+.links{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:12px;margin-top:-8px}
+a.btn{display:block;background:var(--card);border:2px solid var(--line);border-radius:14px;padding:16px;color:var(--ink);text-decoration:none;min-height:44px}
+a.btn:hover,a.btn:focus-visible{border-color:var(--blue);outline:none}
+a.btn b{display:block;font-size:18px;color:var(--blue)}
+a.btn span{font-size:14px;color:var(--mute)}
+ol{list-style:none;padding:0;margin:0}
+li label{display:flex;gap:12px;align-items:flex-start;padding:12px 0;border-bottom:1px solid var(--line);cursor:pointer}
+li input{width:22px;height:22px;flex:none;margin-top:2px;accent-color:var(--blue)}
+li input:checked+span{text-decoration:line-through;color:var(--mute)}
+.note{background:#ffd84a;color:#101418;border-radius:12px;padding:14px 16px;margin-top:24px}
+.note p{color:#101418;margin:0}
+small{display:block;margin-top:24px;color:var(--mute);font-size:13px}
+</style>
+</head>
+<body>
+<header class="hero"><div>
+<h1>Aceder ao PC pelo iPhone com o RustDesk</h1>
+<p>Grátis, funciona com Windows Home e arranca sozinho quando liga o PC pela app Casa.</p>
+</div></header>
+<main>
+<h2>1. Descarregar</h2>
+<div class="links">
+<a class="btn" href="https://rustdesk.com/" target="_blank" rel="noopener"><b>RustDesk para o PC</b><span>rustdesk.com · escolha Windows x64</span></a>
+<a class="btn" href="https://github.com/rustdesk/rustdesk/releases/latest" target="_blank" rel="noopener"><b>Download direto (GitHub)</b><span>Ficheiro …-x86_64.exe</span></a>
+<a class="btn" href="https://apps.apple.com/app/rustdesk-remote-desktop/id1581225015" target="_blank" rel="noopener"><b>RustDesk na App Store</b><span>Para o iPhone · grátis</span></a>
+</div>
+
+<h2>2. No PC (uma vez)</h2>
+<ol id="pc"></ol>
+
+<h2>3. No iPhone</h2>
+<ol id="ios"></ol>
+
+<h2>4. Testar</h2>
+<ol id="test"></ol>
+
+<div class="note"><p><b>Plano B:</b> se não gostar da experiência no iPhone, experimente o <a href="https://jumpdesktop.com/" target="_blank" rel="noopener" style="color:#101418">Jump Desktop</a>. A app no iPhone é paga, e no PC instala o "Jump Desktop Connect", que é grátis.</p></div>
+<small>Os passos que marcar ficam guardados neste navegador.</small>
+</main>
+<script>
+{
+const S={
+pc:["Abrir o ficheiro descarregado e escolher «Instalar», não «Executar».","Abrir o RustDesk → ⋮ ao lado do ID → Definições → Segurança.","Escolher «Usar palavra-passe permanente» e definir uma forte, com mais de 12 caracteres.","Ativar a verificação em dois passos (2FA), se aparecer a opção.","Apontar o ID de 9 dígitos que aparece no ecrã principal.","Windows: Definições → Sistema → Energia → Suspender quando ligado à corrente = Nunca."],
+ios:["Instalar o RustDesk da App Store.","Escrever o ID do PC e tocar em ligar.","Introduzir a palavra-passe e marcar «Lembrar».","Usar o modo rato: arrastar move o cursor e tocar faz clique."],
+test:["Desligar o PC.","Ligar o PC pela app Casa.","Esperar cerca de 1 minuto.","Entrar pelo RustDesk no iPhone. Se funcionar, o Chrome Remote Desktop fica como plano B."]
+};
+let saved={};try{saved=JSON.parse(localStorage.getItem('rd-steps')||'{}')}catch(e){}
+for(const k in S){
+document.getElementById(k).innerHTML=S[k].map((t,i)=>`<li><label><input type="checkbox" id="${k}-${i}" ${saved[k+'-'+i]?'checked':''}><span>${t}</span></label></li>`).join('');
+}
+document.addEventListener('change',e=>{if(e.target.type!=='checkbox')return;saved[e.target.id]=e.target.checked;try{localStorage.setItem('rd-steps',JSON.stringify(saved))}catch(x){}});
+}
+</script>
+</body>
+</html>
